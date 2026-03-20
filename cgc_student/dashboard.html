@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGC Student - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="28" stroke="#fff" stroke-width="3"/>
+                    <path d="M30 15C21.7 15 15 21.7 15 30C15 38.3 21.7 45 30 45C38.3 45 45 38.3 45 30" stroke="#fff" stroke-width="3"/>
+                    <circle cx="30" cy="25" r="5" fill="#fff"/>
+                    <path d="M20 40C20 35 24.5 31 30 31C35.5 31 40 35 40 40" stroke="#fff" stroke-width="3"/>
+                </svg>
+                <h2>CGC Student</h2>
+            </div>
+            <div class="nav-right">
+                <span id="userName">Student</span>
+                <button class="btn btn-logout" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Attendance Dashboard</h1>
+            <p id="currentDate"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalDays">0</h3>
+                    <p>Total Days</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <polyline points="9 11 12 14 22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 id="presentDays">0</h3>
+                    <p>Present Days</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 id="attendancePercentage">0%</h3>
+                    <p>Attendance</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="camera-section">
+                <div class="camera-card">
+                    <h3>Mark Attendance</h3>
+                    <div class="camera-container">
+                        <video id="video" autoplay muted playsinline></video>
+                        <canvas id="overlay"></canvas>
+                        <div id="cameraStatus" class="camera-status">Initializing camera...</div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn-primary" id="startCamera">Start Camera</button>
+                        <button class="btn btn-success" id="markAttendance" disabled>Mark Attendance</button>
+                    </div>
+                    <div id="attendanceMessage" class="attendance-message"></div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-card">
+                    <h3>Attendance History</h3>
+                    <div class="filter-container">
+                        <select id="monthFilter" class="filter-select">
+                            <option value="all">All Months</option>
+                        </select>
+                    </div>
+                    <div id="attendanceHistory" class="attendance-list">
+                        <p class="no-records">No attendance records yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading face detection models...</p>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
